@@ -188,7 +188,78 @@ function allStudents(a, b) {
   let removeRepeat = removeDuplicates(classC).cleanNumber;
   return removeRepeat;
 }
-console.log(`Common (2): ${commonStudents(classA, classB)}
-Only in A (2): ${onlyIn(classA, classB)}
-Only in B (2): ${onlyIn(classB, classA)}
-All students (6): ${allStudents(classA, classB)}`);
+console.log(`Common (${commonStudents(classA, classB).length}): ${commonStudents(classA, classB)}
+Only in A (${onlyIn(classA, classB).length}): ${onlyIn(classA, classB)}
+Only in B (${onlyIn(classA, classB).length}): ${onlyIn(classB, classA)}
+All students (${allStudents(classA, classB).length}): ${allStudents(classA, classB)}`);
+// =========================================================================
+//  Mini Project: To-Do List
+let tasks = [];
+let doneTasks = [];
+// ------------------addTask--------------------------------------------
+//  1 - Task P1
+function addTask(task) {
+  let cleanData = task.trim();
+  if (cleanData === " " || cleanData === "") {
+    return `Task can't be empty`;
+  } else if (tasks.includes(task)) {
+    return `Task already exists`;
+  } else {
+    tasks.push(task);
+    return `Added: ${task}`;
+  }
+}
+// ------------------removeTask------------------------------------------
+//  2 - Task P2
+function removeTask(index) {
+  if (tasks.includes(tasks[index - 1])) {
+    let removedTask = tasks.splice(tasks[tasks - 1])[0];
+    return `Removed: ${removedTask}`;
+  } else {
+    return "Invalid task number";
+  }
+}
+// --------------------completeTask--------------------------------------
+//  3 - Task P3
+function completeTask(index) {
+  if (index >= 1 && index <= tasks.length) {
+    doneTasks.push(tasks[index - 1]);
+    let removedTask = tasks.splice(index - 1, 1)[0];
+    return `Completed: ${removedTask}`;
+  } else {
+    return "Invalid task number";
+  }
+}
+// ----------------------showTasks---------------------------------------
+//  4 - Task P4
+function showTasks() {
+  let list = "";
+  let listDone = "";
+  for (let i = 0; i < tasks.length; i++) {
+    list += i + 1 + ". " + tasks[i] + "\n";
+  }
+  for (let i = 0; i < doneTasks.length; i++) {
+    listDone += i + 1 + ". " + doneTasks[i] + "\n";
+  }
+  return `--- To Do (${tasks.length}) ---\n${list}
+  --- Done (${doneTasks.length}) ---\n${listDone}`;
+}
+// ---------------------clearDone---------------------------------------
+//  5 - Task p5
+function clearDone() {
+  let removedTasksDone = doneTasks.splice(0, doneTasks.length);
+  return `Cleared ${removedTasksDone.length} done tasks`;
+}
+// =====================================================================
+console.log(`
+${addTask("Buy milk")}
+${addTask("Study JS")}
+${addTask("Go to gym")}
+${addTask("Study JS")} 
+${addTask(" ")}
+${completeTask(1)}
+${removeTask(10)}
+${showTasks()}
+${clearDone()}
+${showTasks()}`);
+// ============================ finished ==============================
